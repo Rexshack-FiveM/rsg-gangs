@@ -369,3 +369,33 @@ local function chat()
 end
 CreateThread(chat)
 AddEventHandler('onServerResourceStart', function(res) if res == 'rsg-chat' then SetTimeout(500, chat) end end)
+
+---------------------------------------------------------------- the bank, for other resources
+-- Takes money for something the gang buys. Only for a member who may take money out. reason: for the ledger; text: shown in the gang's log.
+-- Returns true, or false and 'err_no_gang', 'err_rank', 'err_funds' or another error key.
+exports('BankTake', function(src, amount, reason, text)
+    local g, m = G.may(tonumber(src), 'withdraw')
+    if not g then return false, m end
+    amount = G.int(amount, 1, 100000000)
+    if not amount or type(reason) ~= 'string' then return false, 'err_generic' end
+    if g.bank < amount then return false, 'err_funds' end
+    g.bank = g.bank - amount
+    G.saveBank(g)
+    G.ledger(-amount, reason)
+    G.note(g, m.name, 'withdraw', type(text) == 'string' and text:sub(1, 60) or '', amount)
+    return true
+end)
+-- Puts money in the bank of a gang (its id). Returns true, or false and 'wait' (rsg-gangs is still starting), 'gone' or 'full'.
+exports('BankAdd', function(id, amount, reason, text)
+    if not G.ready then return false, 'wait' end
+    local g = G.gangs[tonumber(id) or 0]
+    if not g or g.closing then return false, 'gone' end
+    amount = G.int(amount, 1, 100000000)
+    if not amount or type(reason) ~= 'string' then return false, 'err_generic' end
+    if g.bank + amount > 2000000000 then return false, 'full' end
+    g.bank = g.bank + amount
+    G.saveBank(g)
+    G.ledger(amount, reason)
+    G.note(g, '', 'deposit', type(text) == 'string' and text:sub(1, 60) or '', amount)
+    return true
+end)

@@ -30,6 +30,15 @@ Logged: gangs started and ended, new leaders and hideouts (`Config.LogGang`), me
 ## 1.1.1
 Pay for getaway driving (rsg-getaway, `crime:getaway`) counts for the zone the safehouse is in.
 
+## 1.2.0: weapon smuggling
+Weapon smuggling (rsg-smuggling) can be paid from the gang bank, by members who may take money out. The order shows in the gang's log. Selling the weapons (`crime:smuggling`) counts for the zone the buyer stands in.
+
+Two new server exports for other resources:
+- `BankTake(src, amount, reason, text)`: takes money for something the gang buys, for a member with the `withdraw` right. Returns true, or false and `err_no_gang`, `err_rank`, `err_funds` or another error key.
+- `BankAdd(gangId, amount, reason, text)`: puts money in. Returns true, or false and `wait` (still starting), `gone` or `full`.
+
+`reason` is for the money ledger, `text` is shown in the gang's log.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

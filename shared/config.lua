@@ -43,7 +43,7 @@ Config.Influence = {
 }
 
 -- Crimes that count, by their reason in the ledger. The big heists are left out: they would fill a day with one payment.
-Config.Crimes = { ['crime:streetdealer'] = true, ['crime:storerobbery'] = true, ['crime:stashhouse'] = true, ['crime:cartheft'] = true, ['crime:getaway'] = true, ['crime:chopshop'] = true }
+Config.Crimes = { ['crime:streetdealer'] = true, ['crime:storerobbery'] = true, ['crime:stashhouse'] = true, ['crime:cartheft'] = true, ['crime:getaway'] = true, ['crime:smuggling'] = true, ['crime:chopshop'] = true }
 
 -- What holding a zone brings. It is new money on top of what the criminal gets, and goes into the gang's bank.
 Config.Cut = 0.10            -- share of the crime money made in the zone, by anybody
