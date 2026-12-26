@@ -77,5 +77,8 @@ To let another crime count, add its ledger reason to `Config.Crimes`.
 Uses the shared webhook system of rsg-core, channel `gangs`. Set `set rsg_webhook_gangs "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Events: `started`, `ended`, `leader`, `hideout` (`Config.LogGang`), `joined`, `left`, `kicked` (`LogMembers`), `deposit`, `withdraw` (`LogMoney`, `LogMoneyMin`), `fight`, `won`, `lost`, `faded` (`LogTurf`), `warrant`, `raid` (`LogRaids`), `admin` (`LogAdmin`). Use `/webhooktest gangs` to check it.
 
+## 1.1.1
+Pay for getaway driving (rsg-getaway, `crime:getaway`) counts for the zone the safehouse is in.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

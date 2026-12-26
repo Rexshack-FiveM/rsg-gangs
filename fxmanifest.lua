@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-gangs'
 author 'RexShack'
-version '1.1.0'
+version '1.1.1'
 repository 'https://github.com/Rexshack-FiveM/rsg-gangs'
 description 'RSG gangs for FiveM for GTA V Enhanced: player gangs with ranks, a bank and a stash, that fight each other and the NPC gangs for territory'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/zones.lua' }

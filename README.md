@@ -27,6 +27,9 @@ Player gangs with territory, for the RSG framework (FiveM for GTA V Enhanced). V
 Uses the shared webhook system of rsg-core, channel `gangs`. Set `set rsg_webhook_gangs "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: gangs started and ended, new leaders and hideouts (`Config.LogGang`), members (`Config.LogMembers`), the gang bank from `Config.LogMoneyMin` dollars (`Config.LogMoney`), fights and zones (`Config.LogTurf`), warrants and searches (`Config.LogRaids`) and staff commands (`Config.LogAdmin`).
 
+## 1.1.1
+Pay for getaway driving (rsg-getaway, `crime:getaway`) counts for the zone the safehouse is in.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
