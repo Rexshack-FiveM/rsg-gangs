@@ -89,5 +89,8 @@ Two new server exports for other resources:
 
 `reason` is for the money ledger, `text` is shown in the gang's log.
 
+## 1.2.1: fixes
+The bank of a gang that is ended is no longer lost when the leader leaves the server at that moment. Needs rsg-core 2.24.0.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

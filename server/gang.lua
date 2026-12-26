@@ -109,7 +109,7 @@ G.on('start', function(src, name, tag, colour, shown)
     end
     starting = false
     if not made then
-        if core:GetCitizenId(src) == cid then core:AddMoney(src, 'bank', cost, 'refund:gang') else core:OfflineMoney(cid, 'bank', cost, 'refund:gang') end
+        core:PayCharacter(cid, 'bank', cost, 'refund:gang')
         return fail('err_taken')
     end
     local g = { id = id, name = name, tag = tag, colour = colour, bank = 0, cut_day = '', cut = 0, members = { [cid] = { grade = 4, name = who, joined = now } } }
@@ -154,9 +154,7 @@ G.on('disband', function(src)
     end
     local bank = G.remove(g)
     if not bank then return fail('err_generic') end
-    if bank > 0 then
-        if core:GetCitizenId(src) ~= cid or not core:AddMoney(src, 'bank', bank, 'transfer:gang_bank') then core:OfflineMoney(cid, 'bank', bank, 'transfer:gang_bank') end
-    end
+    if bank > 0 then core:PayCharacter(cid, 'bank', bank, 'transfer:gang_bank') end
     G.log(Config.LogGang, 'ended', src, 'Gang ended', 'warn', { { name = 'Gang', value = g.name }, { name = 'Bank', value = '$' .. bank } })
     return { ok = true, msg = 'disbanded', args = { g.name } }
 end)
