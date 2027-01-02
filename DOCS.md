@@ -94,3 +94,6 @@ The bank of a gang that is ended is no longer lost when the leader leaves the se
 
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
+
+## 1.2.2: ATM robberies
+Money from a cash machine (rsg-atmrobbery, `crime:atmrobbery`) counts for the zone the robber gets away in.
